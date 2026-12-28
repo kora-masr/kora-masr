@@ -3,7 +3,7 @@
 موقع وتطبيق أندرويد لمتابعة **أخبار الأهلي والزمالك والدوري المصري الممتاز**، **مواعيد مباريات اليوم بتوقيت القاهرة**، و**جدول الترتيب**.
 
 * 🌐 **الموقع المباشر:** https://mazenkher299-cell.github.io/kora-masr/
-* 📲 **تحميل تطبيق الأندرويد (APK):** من صفحة [Releases](https://github.com/mazenkher299-cell/kora-masr/releases/latest)
+* 📲 **تحميل تطبيق الأندرويد (APK):** [تحميل مباشر kora-masr-v1.0.0.apk](https://mazenkher299-cell.github.io/kora-masr/downloads/kora-masr-v1.0.0.apk)
   *(داخل تطبيق الأندرويد يتم جلب الأخبار العربية مباشرة من خلاصات Google News بدون قيود CORS، وحجم التطبيق 142 KB فقط).*
 
 ## المميزات
