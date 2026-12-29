@@ -1,0 +1,205 @@
+/* ==========================================================================
+   كورة مصر — طبقة قسم «الدوري المصري» وصفحات الفرق والصفحات الثابتة
+   تعتمد على متغيرات styles.css (نفس الهوية والألوان والوضع الليلي)
+   ========================================================================== */
+
+.page-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 0 10px;
+  margin: 0;
+  scrollbar-width: none;
+}
+.page-nav::-webkit-scrollbar { display: none; }
+.page-nav a {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 7px 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page-nav a:hover { background: var(--surface-hover); color: var(--text); }
+.page-nav a.is-current {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.league-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+.league-intro .section-sub { margin: 0; }
+
+.league-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.team-card:hover, .team-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.team-card-badge {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+.team-card-badge img { width: 100%; height: 100%; object-fit: contain; }
+.team-card-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.team-card-sub { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.team-card.is-big { border-color: var(--ahly); }
+
+.team-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.team-hero-badge {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+.team-hero-badge img { width: 100%; height: 100%; object-fit: contain; }
+.team-hero-text h1 { margin: 0; font-size: 21px; }
+.team-hero-text p { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }
+
+.fixtures-list { display: flex; flex-direction: column; gap: 8px; }
+.fixture {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.fixture-when { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); line-height: 1.35; }
+.fixture-teams { font-size: 14px; font-weight: 600; }
+.fixture-teams .vs { color: var(--text-muted); font-weight: 400; margin: 0 6px; }
+.fixture-score {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.fixture.is-win .fixture-score { color: var(--accent); }
+.fixture.is-loss .fixture-score { color: var(--live); }
+.fixture-note { font-size: 11px; color: var(--text-muted); }
+
+.news-simple { display: flex; flex-direction: column; gap: 10px; }
+.news-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+}
+.news-item p { margin: 0 0 8px; font-size: 14px; line-height: 1.65; }
+.news-item .news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.news-item .news-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.news-item .news-meta a:hover { text-decoration: underline; }
+
+.prose {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.prose h2 { font-size: 17px; margin: 20px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.8; color: var(--text-secondary); }
+.prose ul, .prose ol { margin: 0 0 14px; padding-inline-start: 20px; font-size: 14.5px; line-height: 1.85; color: var(--text-secondary); }
+.prose li { margin-bottom: 5px; }
+.prose strong { color: var(--text); }
+.prose a { color: var(--accent); }
+
+.freq-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.freq-cell {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+}
+.freq-cell .lbl { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.freq-cell .val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--text); }
+
+.breadcrumb {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.breadcrumb a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+
+.page-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.page-footer-links a { color: var(--accent); text-decoration: none; }
+.page-footer-links a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .fixture { grid-template-columns: 76px 1fr auto; gap: 8px; padding: 10px; }
+  .fixture-teams { font-size: 13px; }
+  .league-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+}
