@@ -148,15 +148,20 @@
     toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2400);
   }
 
-  // Share helper
+  // Share helper — كل مشاركة بتحمل رابط الموقع الرسمي
+  const SITE_URL = "https://kora-masr.github.io/kora-masr/";
   function shareContent(title, text, url) {
-    const full = [text, url].filter(Boolean).join("\n");
+    const safeUrl = safeHttpUrl(url);
+    const full = [text, safeUrl, SITE_URL]
+      .filter(Boolean)
+      .filter((v, i, arr) => arr.indexOf(v) === i)
+      .join("\n");
     if (typeof window.KoraMasrAndroid !== "undefined" && typeof window.KoraMasrAndroid.shareText === "function") {
       window.KoraMasrAndroid.shareText(title, full);
       return;
     }
     if (navigator.share) {
-      navigator.share({ title, text, url: safeHttpUrl(url) || undefined }).catch(() => {});
+      navigator.share({ title, text: full, url: safeUrl || SITE_URL }).catch(() => {});
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -945,7 +950,7 @@
       }
     });
 
-    for (const sec of ["matches", "news", "clubs", "standings"]) {
+    for (const sec of ["matches", "news", "league", "clubs", "standings"]) {
       const panel = document.getElementById(`panel-${sec}`);
       if (!panel) continue;
       if (sec === section) {
