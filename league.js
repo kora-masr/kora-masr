@@ -239,7 +239,7 @@
   // صفحة الفريق
   // ========================================================================
   function renderTeamPage() {
-    var host = document.getElementById("teamPage");
+    var host = document.getElementById("teamHead");
     if (!host) return;
     var key = param("t");
     var team = TEAMS.filter(function (t) { return t.k === key; })[0];
