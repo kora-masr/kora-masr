@@ -85,7 +85,7 @@
   function cairoParts(iso) {
     var dt = new Date(iso);
     if (isNaN(dt.getTime())) return { date: "", time: "" };
-    var d = new Intl.DateTimeFormat("ar-EG", { timeZone: CAIRO, weekday: "long", day: "numeric", month: "long" }).format(dt);
+    var d = new Intl.DateTimeFormat("ar-EG", { timeZone: CAIRO, day: "numeric", month: "short" }).format(dt);
     var t = new Intl.DateTimeFormat("ar-EG", { timeZone: CAIRO, hour: "numeric", minute: "2-digit", hour12: true }).format(dt);
     return { date: d, time: t };
   }
@@ -137,7 +137,9 @@
       var json = JSON.parse(raw);
       var list = json && Array.isArray(json[field]) ? json[field] : (Array.isArray(json && json.results) ? json.results : []);
       list.forEach(function (ev) {
-        var iso = ev.strTimestamp || (ev.dateEvent + "T" + String(ev.strTime || "00:00:00").slice(0, 8) + "Z");
+        var iso = ev.dateEvent
+          ? ev.dateEvent + "T" + String(ev.strTime || "00:00:00").slice(0, 8) + "Z"
+          : (ev.strTimestamp || "");
         out.push({
           home: ev.strHomeTeam || "",
           away: ev.strAwayTeam || "",
@@ -228,8 +230,7 @@
         title: "صفحة " + t.ar + " — أخبار ونتائج وماتشات"
       }, [
         el("div", { class: "team-card-badge" }, [badgeNode({ ar: t.ar, badge: t.badge, color: t.color }, 42)]),
-        el("div", { class: "team-card-name", text: t.ar }),
-        el("div", { class: "team-card-sub", text: t.short })
+        el("div", { class: "team-card-name", text: t.ar })
       ]));
     });
     host.replaceChildren(frag);
