@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./league.css" />
 </head>
 <body>
   <header class="app-header">
@@ -55,9 +56,17 @@
       <div class="primary-tabs scroller" role="tablist" aria-label="الأقسام الرئيسية">
         <button type="button" role="tab" id="tab-matches" aria-selected="true" data-section="matches">المباريات</button>
         <button type="button" role="tab" id="tab-news" aria-selected="false" data-section="news">الأخبار</button>
+        <button type="button" role="tab" id="tab-league" aria-selected="false" data-section="league">الدوري المصري</button>
         <button type="button" role="tab" id="tab-clubs" aria-selected="false" data-section="clubs">الأهلي والزمالك</button>
         <button type="button" role="tab" id="tab-standings" aria-selected="false" data-section="standings">الترتيب</button>
       </div>
+      <nav class="page-nav" aria-label="صفحات كورة مصر">
+        <a href="./index.html#league">كل فرق الدوري المصري</a>
+        <a href="./ahly-fixtures.html">مواعيد مباريات الأهلي</a>
+        <a href="./zamalek-fixtures.html">مواعيد مباريات الزمالك</a>
+        <a href="./on-sport-frequency.html">تردد قناة أون سبورت</a>
+        <a href="./league-system.html">نظام الدوري 2026/2027</a>
+      </nav>
     </div>
   </header>
 
@@ -159,7 +168,33 @@
     </section>
 
     <!-- ================================================================
-         SECTION 4: STANDINGS
+         SECTION 4: EGYPTIAN PREMIER LEAGUE HUB (كل فرق الدوري)
+         ================================================================ -->
+    <section id="panel-league" role="tabpanel" aria-labelledby="tab-league" hidden>
+      <div class="panel-inner">
+        <div class="league-intro">
+          <h2 class="section-heading">الدوري المصري الممتاز 2026 / 2027</h2>
+          <p class="section-sub">20 فريق في البطولة — اضغط على أي فريق تشوف أخباره وآخر نتايجه وماتشاته الجاية.</p>
+        </div>
+
+        <div id="leagueTeams" class="league-grid"></div>
+
+        <p class="tz-note">صفحة كل فريق بتتحدّث تلقائيًا من نفس مصدر بيانات الموقع، والمواعيد بتوقيت القاهرة.</p>
+
+        <div class="prose">
+          <h2>معلومات سريعة عن الدوري المصري</h2>
+          <ul>
+            <li>الموسم 2026/2027 بيشارك فيه <strong>20 ناديًا</strong> بعد صعود القناة وبترول أسيوط وأبو قير للأسمدة.</li>
+            <li>المرحلة الأولى بتُقام دور واحد (19 مباراة لكل فريق)، وبعدها الفرق بتتقسم لمجموعة تتويج (6 فرق) ومجموعة هبوط (14 فريقًا).</li>
+            <li>بث المباريات المحلية على شبكة <strong>أون سبورت</strong> — <a href="./on-sport-frequency.html">تعرف على تردد القناة</a>.</li>
+          </ul>
+          <p><a href="./league-system.html">تفاصيل نظام الدوري المصري 2026/2027 ←</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: STANDINGS
          ================================================================ -->
     <section id="panel-standings" role="tabpanel" aria-labelledby="tab-standings" hidden>
       <div class="panel-inner">
@@ -204,6 +239,13 @@
     <div class="container">
       <p><strong>كورة مصر</strong> — تطبيق متابعة أخبار الأهلي والزمالك والدوري المصري ومواعيد المباريات اليومية بتوقيت القاهرة.</p>
       <p class="footer-note">الأخبار عبر خلاصات Google News العربية (روابط المصادر الأصلية محفوظة) • المواعيد والنتائج عبر ESPN و TheSportsDB.</p>
+      <div class="page-footer-links">
+        <a href="./index.html#league">كل فرق الدوري المصري</a>
+        <a href="./ahly-fixtures.html">مواعيد مباريات الأهلي القادمة</a>
+        <a href="./zamalek-fixtures.html">مواعيد مباريات الزمالك القادمة</a>
+        <a href="./on-sport-frequency.html">تردد قناة أون سبورت</a>
+        <a href="./league-system.html">نظام الدوري المصري 2026/2027</a>
+      </div>
       <p id="apkDownloadWrap" class="apk-download-wrap">
         <a class="apk-link" href="./downloads/kora-masr-v1.0.0.apk" download>📲 تحميل تطبيق الأندرويد (APK)</a>
       </p>
@@ -214,5 +256,6 @@
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>
+  <script src="./league.js"></script>
 </body>
 </html>
